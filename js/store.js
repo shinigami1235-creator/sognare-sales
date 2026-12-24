@@ -19,16 +19,17 @@ const STARTER = [
   ["DRINKGINGER", "Drink: Ginger Chocolate", 26000], ["DRINK80", "Drink: 80% Dark Chocolate", 22000], ["DRINK72", "Drink: 72% Dark Chocolate", 22000],
   ["DRINK65", "Drink: 65% Dark Chocolate", 22000], ["DRINK100", "Drink: 100% Dark Chocolate", 28000], ["DRINKMILK", "Drink: Choco Milk", 15000],
   ["SALAMI", "Chocolate Salami", null], ["TRUFFLES", "Chocolate Truffles", null], ["TRIFECTA", "Coffee Trifecta", null], ["TRIO", "Cacao Trio", null],
-  ["MATCHABEANS", "Cacao Beans with Matcha and Golden Chocolate", null], ["GOLDENMATCHA", "Golden Matcha Cacao Bean", null], ["PASSION", "Passion Fruit Dragee", null],
+  ["MATCHABEANS", "Cacao Bean with Genmaicha w/ Matcha Golden Chocolate Dragee", null], ["PASSION", "Passion Fruit Dragee", null],
   ["PISTACHIODRAGEE", "Pistachio White Chocolate and Strawberry Powdered Dragee", null], ["CASHEWDRAGEE", "Milk Chocolate Cashew Dragee", null],
   ["ORANGEDRAGEE", "Dark Chocolate Coated Orange Dragees", null],
   ["GENMAISTRAW", "Genmaicha with Strawberry and Pistachio", null], ["GENMAIMATCHA", "Genmaicha with Matcha 100g", null],
   ["BROWNRICE", "Brown Rice Chocolate 100g", null], ["UBE", "Ube Chocolate with Almonds", null], ["GOLDEN", "Golden Chocolate 100g", null]
 ];
-const STARTER_VERSION = 4;
-const STARTER_DATE = "2026-12-24T13:10:00.000Z"; // fixed, so an edit made on any device beats the starter copy
-const FIRST_DATE = "2026-12-24T00:00:00.000Z"; // date on the first list, which came from the old website
-const untouched = p => p.updatedAt === FIRST_DATE;
+const STARTER_VERSION = 5;
+const STARTER_DATE = "2026-12-24T13:20:00.000Z"; // fixed, so an edit made on any device beats the starter copy
+// Dates of earlier lists. When a name or price in STARTER changes, move STARTER_DATE here and give it a later one.
+const OLD_DATES = ["2026-12-24T00:00:00.000Z", "2026-12-24T13:10:00.000Z"];
+const untouched = p => OLD_DATES.includes(p.updatedAt);
 
 const store = {
   db: null,
@@ -132,7 +133,7 @@ const store = {
     for (const name of ["products", "sales", "moves"]) {
       const have = new Map(data[name].map(r => [r.id, r]));
       const list = b[name].filter(r => {
-        if (name === "products" && untouched(r)) return false; // the first starter list, since replaced
+        if (name === "products" && untouched(r)) return false; // from an earlier starter list, since replaced
         const mine = have.get(r.id);
         if (!mine) return true;
         if (name === "products") return r.updatedAt > mine.updatedAt;
