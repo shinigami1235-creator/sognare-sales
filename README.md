@@ -2,16 +2,17 @@
 
 Scan products on the shop tablet, total the sale and check the day's sales and stock.
 
-**Now:** one Android tablet, with everything saved on it. **Likely next:** seeing the day from a phone. **Not planned:** card payments, official receipts, several shops.
+**Now:** tablets and phones in one shop that share the same sales, stock and prices. **Likely next:** counting website orders in the stock. **Not planned:** card payments, official receipts, several shops.
 
-**Built on:** plain HTML and JavaScript with no build step. Sales are stored on the device (IndexedDB) so selling works without internet. Sync through the Sognare Supabase project is written and switched off (`SYNC_ON` in `js/sync.js`, tables in `supabase/sales.sql`). The camera reads codes with jsQR 1.4.0 and codes are drawn with qrcode-generator 2.0.4, both in `vendor/`.
+**Built on:** plain HTML and JavaScript with no build step. Sales are stored on the device (IndexedDB) so selling works without internet. Approved devices sync through the Sognare Supabase project (`js/sync.js`, tables in `supabase/sales.sql`). The camera reads codes with jsQR 1.4.0 and codes are drawn with qrcode-generator 2.0.4, both in `vendor/`.
 
 ## Set up
 
-1. Open https://shinigami1235-creator.github.io/sognare-sales/ in Chrome on the tablet. Press the menu (three dots) and choose **Install app** or **Add to Home screen**. Open it from that icon each time and allow the camera.
+1. Open https://sales.sognarechocolates.com in Chrome on the tablet. Press the menu (three dots) and choose **Install app** or **Add to Home screen**. Open it from that icon each time and allow the camera.
 2. The product list is already in. In **Products**, press Edit to change a name or price. A product without a price can't be sold. Printed QR codes keep working after a name or price changes.
 3. Press **Print QR codes** and type how many labels you need for each product. Print the 10% discount code from the same list and keep it at the counter.
 4. In **Settings**, set a manager PIN. It locks Day, Products and Settings. Write down the recovery code it shows.
+5. In **Settings**, name the device and press **Register this device**. It shows a 4-letter code. On the supervisor's phone, open the Log Book, press Sync, find the code and press Approve. Do this once on each device.
 
 To look at it on the laptop first, open `index.html` in this folder with Chrome. That copy keeps its own sales.
 
@@ -22,13 +23,17 @@ To look at it on the laptop first, open `index.html` in this folder with Chrome.
 3. **New stock, damage or free taste:** press **Add or take out** and type the reason.
 4. **Close:** press **Count what's left** and type what is on the shelf. Difference shows what is missing (-) or extra (+). Print the day or export it to Excel.
 
+## Several devices
+
+Registered devices show the same sales, stock and prices within about 30 seconds. A device without internet keeps selling and sends its sales when it's back online. The top of the screen shows when it last synced and how many entries are waiting. Each device numbers its own sales and Day shows which device made each one. Enter the start count on one device only.
+
 ## Wrong sales
 
 A finished sale can't be edited or erased. Press **Void** beside it in Day and type the reason. It leaves the totals, its products go back into stock and the sale stays on the list with the reason. Then ring up the right sale.
 
 ## Backups
 
-**Back up** in Settings saves a .json file with everything. **Restore** adds what a tablet is missing. The tablet holds the only copy of your sales. Press Back up every week and send the file to Google Drive. The top of the screen says when a backup is due. Clearing Chrome's site data or resetting the tablet erases the sales, and only a backup brings them back.
+**Back up** in Settings saves a .json file with everything. **Restore** adds what a tablet is missing. Press Back up every month and send the file to Google Drive. A device that isn't registered holds the only copy of its sales. Back that one up every week. The top of its screen says when a backup is due.
 
 ## Changing the program
 
@@ -38,7 +43,7 @@ Bump `CACHE_VERSION` in `service-worker.js` and add new files to its list. Push 
 |---|---|
 | `js/logic.js` | Totals, discount and stock sums |
 | `js/store.js` | Saving, starter products, backup |
-| `js/sync.js` | Sync, switched off |
+| `js/sync.js` | Sync between devices |
 | `js/scan.js` | Camera |
 | `js/sell.js`, `js/day.js`, `js/products.js`, `js/settings.js` | One screen each |
 | `js/ui.js`, `js/app.js` | Shared pieces, start-up |

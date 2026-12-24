@@ -3,8 +3,8 @@
 // other devices sent, so the day can be checked from a phone. Uses the Log Book's device approval
 // (lb_devices), with a sign-in of its own: sharing the Log Book's would sign one of the two out.
 
-// Off for now: everything stays on the tablet. Before turning it on, run supabase/sales.sql once.
-const SYNC_ON = false;
+// On since Dec 24 2026. A device that hasn't been registered in Settings keeps everything to itself.
+const SYNC_ON = true;
 
 const SB_URL = "https://ihtktxfeuxivwaupeadd.supabase.co";
 const SB_KEY = "sb_publishable_wlRKANLLN-mJ6di3ooDAIg_rTzd92y1"; // publishable key: the database rules do the guarding
@@ -141,12 +141,12 @@ const Sync = {
     return n;
   },
   async status() {
-    if (!SYNC_ON) {
+    if (!SYNC_ON || (!this.session && !this.problem)) {
       const last = await store.get("backedUp"), first = data.sales[0];
       const due = first && Date.now() - new Date(last || first.at).getTime() > 7 * 86400000;
-      return { ok: !due, text: due ? "Backup due. Press Back up in Settings" : "Saved on this tablet" };
+      return { ok: !due, text: due ? "Backup due. Press Back up in Settings" : "Saved on this device" };
     }
-    if (!this.session) return { ok: false, text: this.problem || "Saved on this device" };
+    if (!this.session) return { ok: false, text: this.problem };
     const n = await this.waiting(), wait = n ? `, ${n} waiting` : "";
     if (!navigator.onLine) return { ok: false, text: "Offline" + wait };
     if (this.problem) return { ok: false, text: this.problem };
