@@ -1,0 +1,9 @@
+# Sognare Sales
+- One file per screen in `js/`. Shared pieces go in `js/ui.js`, sums in `js/logic.js`.
+- Only `js/store.js` (and the sync session in `js/sync.js`) touches storage.
+- Money is whole centavos. Sales and stock entries are never edited: void a sale, or add a new entry.
+- Text goes on the page through `el()`, never `innerHTML`.
+- Scripts are plain (no modules), so `index.html` also opens from a folder.
+- Other apps on the same GitHub Pages address share its storage: keep cache names starting with `sales-`.
+- Sync is switched off (`SYNC_ON` in `js/sync.js`). It was tested with the Log Book's device approval on a local server only.
+- Bump `CACHE_VERSION` in `service-worker.js` on every change.

@@ -1,0 +1,53 @@
+name: Check and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2          # the last commit too, to see if CACHE_VERSION was bumped
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Files, scripts, manifest, service worker
+        run: |
+          node .github/pwa-check.mjs .
+      - name: Sales sums and stock
+        run: node --test test/logic.test.js
+      - name: Open the app in a browser
+        run: |
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+          node .github/smoke.mjs . index.html
+
+  deploy:
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v5
