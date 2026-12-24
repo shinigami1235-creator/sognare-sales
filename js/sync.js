@@ -12,8 +12,8 @@ const SESSION_KEY = "sognare-sales-session";
 
 const TABLES = [
   { store: "products", name: "sl_products",
-    toRow: p => ({ id: p.id, code: p.code, name: p.name, price: p.price, needs_check: !!p.check, active: p.active, history: p.history, client_updated_at: p.updatedAt }),
-    fromRow: r => ({ id: r.id, code: r.code, name: r.name, price: r.price, check: r.needs_check, active: r.active, history: r.history }) },
+    toRow: p => ({ id: p.id, code: p.code, name: p.name, price: p.price, also_codes: p.alsoCodes || [], active: p.active, history: p.history, client_updated_at: p.updatedAt }),
+    fromRow: r => ({ id: r.id, code: r.code, name: r.name, price: r.price, alsoCodes: r.also_codes, active: r.active, history: r.history }) },
   { store: "sales", name: "sl_sales",
     toRow: s => ({ id: s.id, no: s.no, day: s.day, at: s.at, device: s.device, lines: s.lines, gross: s.gross, discount: s.discount, total: s.total, void: s.void, client_updated_at: s.updatedAt }),
     fromRow: r => ({ id: r.id, no: r.no, day: r.day, at: iso(r.at), device: r.device, lines: r.lines, gross: r.gross, discount: r.discount, total: r.total, void: r.void }) },

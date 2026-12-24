@@ -8,7 +8,7 @@ create table if not exists public.sl_products (
   code text not null,
   name text not null,
   price integer check (price > 0),            -- centavos, null until a price is set
-  needs_check boolean not null default false,
+  also_codes jsonb not null default '[]',
   active boolean not null default true,
   history jsonb not null default '[]',
   client_updated_at timestamptz not null,

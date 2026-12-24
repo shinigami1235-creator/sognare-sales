@@ -5,5 +5,6 @@
 - Text goes on the page through `el()`, never `innerHTML`.
 - Scripts are plain (no modules), so `index.html` also opens from a folder.
 - Other apps on the same GitHub Pages address share its storage: keep cache names starting with `sales-`.
+- The codes in `STARTER` (`js/store.js`) are on printed labels. Never change one. To change the list for every device, raise `STARTER_VERSION`.
 - Sync is switched off (`SYNC_ON` in `js/sync.js`). It was tested with the Log Book's device approval on a local server only.
 - Bump `CACHE_VERSION` in `service-worker.js` on every change.

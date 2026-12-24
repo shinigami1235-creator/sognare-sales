@@ -2,17 +2,17 @@
 // The Products screen: names, prices and QR codes.
 
 function renderProducts() {
-  const list = activeProducts(), missing = list.filter(p => p.price === null).length, check = list.filter(p => p.check).length;
+  const list = activeProducts(), missing = list.filter(p => p.price === null).length;
   $("products").replaceChildren(
     el("div", { class: "bar" }, el("h2", {}, "Products and prices"),
       el("button", { type: "button", class: "push", onclick: askPrint }, "Print QR codes"),
       el("button", { type: "button", class: "primary", onclick: () => editProduct(null) }, "Add product")),
-    missing + check ? el("p", { class: "warn", style: "margin-bottom:10px" }, [missing && `${plural(missing, "product")} without a price.`, check && `${plural(check, "price")} to check.`].filter(Boolean).join(" ")) : "",
+    missing ? el("p", { class: "warn", style: "margin-bottom:10px" }, `${plural(missing, "product")} without a price. Set the price before selling them.`) : "",
     el("div", { class: "scroll" }, el("table", { class: "mid" },
       el("thead", {}, el("tr", {}, el("th", {}, "Product"), el("th", { class: "n" }, "Price"), el("th"))),
       el("tbody", {}, list.map(p => el("tr", {},
         el("td", {}, p.name),
-        el("td", { class: "n" }, p.price === null ? el("span", { class: "warn" }, "No price") : peso(p.price), p.check && el("small", { class: "warn" }, "From the old website, check it")),
+        el("td", { class: "n" }, p.price === null ? el("span", { class: "warn" }, "No price") : peso(p.price)),
         el("td", { class: "n" }, el("button", { type: "button", onclick: () => editProduct(p) }, "Edit"))))))));
 }
 
@@ -42,7 +42,7 @@ function askPrint() {
     .map(x => ({ ...x, input: el("input", { inputmode: "numeric", maxlength: "3", value: "1", "aria-label": `Copies of ${x.name}` }) }));
   const setAll = n => rows.forEach(r => { r.input.value = n; });
   openDialog({ title: "Print QR codes", yes: "Print", wide: true,
-    body: [el("p", { class: "muted" }, "Type how many labels to print for each product. 20 labels fit on an A4 page."),
+    body: [el("p", { class: "muted" }, "Type how many labels to print for each product. 24 labels fit on an A4 page."),
       el("div", { class: "row" }, el("button", { type: "button", onclick: () => setAll(0) }, "Set all to 0"), el("button", { type: "button", onclick: () => setAll(1) }, "Set all to 1")),
       el("div", { class: "counts" }, el("table", { class: "mid" }, el("tbody", {}, rows.map(r => el("tr", {}, el("td", {}, r.name), el("td", { class: "n" }, r.input))))))],
     submit: async () => {

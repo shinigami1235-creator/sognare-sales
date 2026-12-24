@@ -9,7 +9,7 @@ Scan products on the shop tablet, total the sale and check the day's sales and s
 ## Set up
 
 1. Open https://shinigami1235-creator.github.io/sognare-sales/ in Chrome on the tablet. Press the menu (three dots) and choose **Install app** or **Add to Home screen**. Open it from that icon each time and allow the camera.
-2. In **Products**, press Edit on each product and type its price. A product without a price can't be sold.
+2. The product list is already in. In **Products**, press Edit to change a name or price. A product without a price can't be sold. Printed QR codes keep working after a name or price changes.
 3. Press **Print QR codes** and type how many labels you need for each product. Print the 10% discount code from the same list and keep it at the counter.
 4. In **Settings**, set a manager PIN. It locks Day, Products and Settings. Write down the recovery code it shows.
 

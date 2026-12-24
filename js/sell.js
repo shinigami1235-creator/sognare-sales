@@ -25,7 +25,7 @@ function onScan(text) {
     cart.discount = true;
     return cartChanged();
   }
-  const p = data.products.find(p => p.code === text && p.active);
+  const p = data.products.find(p => (p.code === text || (p.alsoCodes || []).includes(text)) && p.active);
   if (!p) { Beep.play(false); return scanNote("This QR code isn't in the product list", true); }
   addToCart(p);
 }

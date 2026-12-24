@@ -160,8 +160,8 @@ dialog .buttons .primary { flex: 1; }
   header, main, dialog, #toast { display: none !important; }
   #print-area { display: block; }
   #print-area .labels { display: grid; grid-template-columns: repeat(4, 1fr); }
-  #print-area .label { border: 1px dashed #999; padding: 3mm 2mm; text-align: center; break-inside: avoid; font-size: 9.5pt; line-height: 1.2; min-height: 48mm; }
-  #print-area .label svg { display: block; width: 32mm; height: 32mm; margin: 0 auto 1.5mm; }
+  #print-area .label { border: 1px dashed #999; padding: 1.5mm 2mm; text-align: center; break-inside: avoid; font-size: 9pt; line-height: 1.2; height: 46mm; }
+  #print-area .label svg { display: block; width: 30mm; height: 30mm; margin: 0 auto 1mm; }
   #print-area h1 { font-size: 16pt; }
   #print-area h2 { font-size: 12pt; margin: 5mm 0 2mm; }
   #print-area th, #print-area td { padding: 1.2mm 1.5mm; border: 1px solid #bbb; }
