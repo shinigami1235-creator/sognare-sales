@@ -18,17 +18,17 @@ const STARTER = [
   ["CACAO100", "Unsweetened Cacao Powder 100g", 14500], ["CACAO500", "Unsweetened Cacao Powder 500g", 62500],
   ["DRINKGINGER", "Drink: Ginger Chocolate", 26000], ["DRINK80", "Drink: 80% Dark Chocolate", 22000], ["DRINK72", "Drink: 72% Dark Chocolate", 22000],
   ["DRINK65", "Drink: 65% Dark Chocolate", 22000], ["DRINK100", "Drink: 100% Dark Chocolate", 28000], ["DRINKMILK", "Drink: Choco Milk", 15000],
-  ["SALAMI", "Chocolate Salami", 39500], ["TRUFFLES", "Chocolate Truffles", 38000], ["TRIFECTA", "Coffee Trifecta", 32531], ["TRIO", "Cacao Trio", 69915],
+  ["SALAMI", "Chocolate Salami", 39500], ["TRUFFLES", "Chocolate Truffles", 38000], ["TRIFECTA", "Coffee Trifecta", 32500], ["TRIO", "Cacao Trio", 70000],
   ["MATCHABEANS", "Cacao Bean with Genmaicha w/ Matcha Golden Chocolate Dragee", null], ["PASSION", "Passion Fruit Dragee", 35000],
   ["PISTACHIODRAGEE", "Pistachio White Chocolate and Strawberry Powdered Dragee", null], ["CASHEWDRAGEE", "Milk Chocolate Cashew Dragee", 39500],
   ["ORANGEDRAGEE", "Dark Chocolate Coated Orange Dragees", 90000],
   ["GENMAISTRAW", "Genmaicha with Strawberry and Pistachio", null], ["GENMAIMATCHA", "Genmaicha with Matcha 100g", null],
   ["BROWNRICE", "Brown Rice Chocolate 100g", null], ["UBE", "Ube Chocolate with Almonds", 74500], ["GOLDEN", "Golden Chocolate 100g", null]
 ];
-const STARTER_VERSION = 6;
-const STARTER_DATE = "2026-12-27T22:40:00.000Z"; // fixed, so an edit made on any device beats the starter copy
+const STARTER_VERSION = 7;
+const STARTER_DATE = "2026-12-27T22:45:00.000Z"; // fixed, so an edit made on any device beats the starter copy
 // Dates of earlier lists. When a name or price in STARTER changes, move STARTER_DATE here and give it a later one.
-const OLD_DATES = ["2026-12-24T00:00:00.000Z", "2026-12-24T13:10:00.000Z", "2026-12-24T13:20:00.000Z"];
+const OLD_DATES = ["2026-12-24T00:00:00.000Z", "2026-12-24T13:10:00.000Z", "2026-12-24T13:20:00.000Z", "2026-12-27T22:40:00.000Z"];
 const untouched = p => OLD_DATES.includes(p.updatedAt);
 
 const store = {
