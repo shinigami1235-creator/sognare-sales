@@ -8,3 +8,4 @@
 - The codes in `STARTER` (`js/store.js`) are on printed labels. Never change one. To change the list for every device, raise `STARTER_VERSION` and move `STARTER_DATE` on (see `OLD_DATES`).
 - Sync uses the Sognare Supabase project (`supabase/sales.sql`, `sl_` tables) and the Log Book's approved devices. Test it on a local database, never with made-up sales on the live one.
 - Bump `CACHE_VERSION` in `service-worker.js` on every change.
+- Selling prices also arrive from the costing app through `supabase/costing-price.sql` (live since Dec 28 2026). A product with another id there is matched in that file.

@@ -27,6 +27,10 @@ To look at it on the laptop first, open `index.html` in this folder with Chrome.
 
 Registered devices show the same sales, stock and prices within about 30 seconds. A device without internet keeps selling and sends its sales when it's back online. The top of the screen shows when it last synced and how many entries are waiting. Each device numbers its own sales and Day shows which device made each one. Enter the start count on one device only.
 
+## Prices from the costing
+
+Change a selling price at https://costing.sognarechocolates.com on a supervisor device and registered tablets get it in about a minute (`supabase/costing-price.sql`). Costs never cross over. If a price changes in both places, the newest change wins. A price typed in Products doesn't go back to the costing. A blank price in the costing leaves the scanner's price as it is. Past sales keep the price they were sold at. A product added in the costing has to be added in Products too, with a label of its own.
+
 ## Wrong sales
 
 A finished sale can't be edited or erased. Press **Void** beside it in Day and type the reason. It leaves the totals, its products go back into stock and the sale stays on the list with the reason. Then ring up the right sale.

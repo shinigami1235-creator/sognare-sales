@@ -1,5 +1,5 @@
 // Keeps Sognare Sales working offline. Bump CACHE_VERSION on every change.
-const CACHE_VERSION = "sales-v10";
+const CACHE_VERSION = "sales-v11";
 const FILES = [
   "./", "./index.html", "./style.css", "./manifest.json",
   "./vendor/jsQR.js", "./vendor/qrcode.js",
