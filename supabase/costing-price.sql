@@ -25,8 +25,7 @@ begin
   return new;
 end;
 $$;
-drop trigger if exists sl_products_price on public.sl_products;
-create trigger sl_products_price before update on public.sl_products for each row execute function public.sl_products_price();
+create or replace trigger sl_products_price before update on public.sl_products for each row execute function public.sl_products_price();
 
 -- Runs as the owner: a costing device writes no sales rows itself.
 create or replace function public.cs_price_to_sales() returns trigger
@@ -52,6 +51,5 @@ begin
 end;
 $$;
 revoke execute on function public.cs_price_to_sales() from public, anon, authenticated;
-drop trigger if exists cs_price_to_sales on public.cs_products;
-create trigger cs_price_to_sales after insert or update on public.cs_products for each row execute function public.cs_price_to_sales();
+create or replace trigger cs_price_to_sales after insert or update on public.cs_products for each row execute function public.cs_price_to_sales();
 
